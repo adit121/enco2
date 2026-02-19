@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-card: #ffffff;
+  --accent-red: #e8194b;
+  --accent-dark: #1a1d2e;
+  --text-primary: #1a1d2e;
+  --text-muted: #6b7280;
+  --border-color: rgba(0, 0, 0, 0.06);
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection {
+  background-color: rgba(232, 25, 75, 0.15);
+  color: var(--accent-red);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.01em;
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+/* Utilities */
+.section-label {
+  @apply text-xs font-bold tracking-[0.2em] uppercase text-[#e8194b] flex items-center gap-3 mb-4;
+}
+.section-label::before {
+  content: '';
+  @apply w-6 h-[2px] bg-[#e8194b];
+}
+.font-barlow {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
